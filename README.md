@@ -1,6 +1,6 @@
 # Jake Kantor's Decentralized Cryptocurrency Exchange
 
-A fully functional decentralized cryptocurrency exchange built on Ethereum. Trade DAPP tokens for ETH directly on-chain — no central authority, no custodian, no middleman.
+An order-book decentralized exchange built on Ethereum (2022). Trade DAPP tokens for ETH directly on-chain — no central authority, no custodian, no middleman.
 
 **Author:** Jake Kantor  
 **GitHub:** [github.com/kantorkid](https://github.com/kantorkid)  
@@ -29,7 +29,7 @@ Users deposit funds, place orders, and either fill, cancel, or let orders expire
 
 Traditional exchanges rely on centralized order books, custodial wallets, and trusted intermediaries. This project eliminates all three:
 
-- **Non-custodial** — users hold their own keys, funds never leave their control until a trade executes
+- **Non-custodial** — users deposit into the exchange contract and can withdraw at any time; no operator holds their keys
 - **On-chain order book** — every order, cancellation, and trade is a blockchain transaction
 - **Trustless settlement** — smart contracts execute trades atomically with no counterparty risk
 - **Immutable history** — all trades are permanently logged on the Ethereum blockchain
@@ -58,7 +58,7 @@ Traditional exchanges rely on centralized order books, custodial wallets, and tr
 - React single-page application
 - MetaMask wallet integration
 - Real-time blockchain data via Web3.js
-- Kovan testnet deployment
+- Originally deployed to the Kovan testnet (now shut down)
 
 ---
 
@@ -78,7 +78,7 @@ The core exchange contract handles all trading logic.
 | `cancelOrder(uint)` | Cancel an open order |
 | `fillOrder(uint)` | Execute a trade against an existing order |
 
-### DappToken.sol
+### Token.sol
 
 Standard ERC-20 token used as the exchange's trading pair against ETH.
 
@@ -103,7 +103,7 @@ A 0.3% fee is charged on filled orders, paid to the exchange fee account. This m
 | Wallet | MetaMask |
 | Smart contracts | Solidity |
 | Development framework | Truffle |
-| Test network | Kovan testnet |
+| Test network | Ganache (originally Kovan) |
 | Decentralized storage | IPFS |
 | Block explorer | Etherscan |
 
@@ -129,7 +129,7 @@ Jake-Kantor_Decentralized-Cryptocurrency_Exchange/
 │   │   └── selectors.js
 │   └── contracts/
 │       ├── Exchange.sol
-│       └── DappToken.sol
+│       └── Token.sol
 ├── docs/
 │   ├── dex_system_architecture.svg
 │   └── dex_trade_flow.svg
@@ -164,8 +164,8 @@ Open `http://localhost:3000`
 ### MetaMask configuration
 
 1. Install MetaMask browser extension
-2. Connect to Kovan testnet
-3. Get free test ETH from a Kovan faucet
+2. Connect to a local Ganache chain (Kovan has been shut down)
+3. Import a funded Ganache account
 4. Import the DAPP token contract address
 
 ---
@@ -243,12 +243,12 @@ Runs the test suite in interactive watch mode.
 
 ## Demo
 
-Watch the full walkthrough: [YouTube Demo](https://www.youtube.com/@jakekantor)
+Watch the full walkthrough: [YouTube Demo](https://youtu.be/E39Rr1eTVlo)
 
-Contract verified on Etherscan: Kovan testnet
+This was originally deployed to the Kovan testnet, which has since been shut down. To run it today, use a local Ganache chain.
 
 ---
 
 ## License
 
-MIT
+[MIT](LICENSE)
